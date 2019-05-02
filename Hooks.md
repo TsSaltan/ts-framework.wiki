@@ -47,33 +47,19 @@ Hook::call('another.hook',['a', 100],
 ## App
 Хуки, связанные с работой приложения
 #### `app.install`
-```php 
-/**
- * Завершение установки приложения, происходит после установки всех плагинов
- */
-```
+Завершение установки приложения, происходит после установки всех плагинов
 
 #### `app.start`
-```php 
-/**
- * Запуск приложения, происходит после инициализации всех плагинов
- */
-```
+Запуск приложения, происходит после инициализации всех плагинов
 
 #### `app.finish`
-```php 
-/**
- * Завершение работы приложения
- */
-```
+Завершение работы приложения
 
 ## Plugin
 Хуки, связанные с работой плагинов
 #### `plugin.load`
+Загрузка плагина
 ```php 
-/**
- * Загрузка плагина
- */
 Hook::registerOnce('plugin.load', function(){
     // Если текущее приложение расположено не в корневой директории, указываем директорию
     App::setBasePath('subdirectory');
@@ -91,7 +77,7 @@ Hook::registerOnce('plugin.load', function(){
 ```
 
 #### `plugin.install`
-Установка плагина, вызывается в процессе установки системы. Можно указать параметры, которые необходимо будет заполнить во время установки приложения, подробнее см. [процесс установки](https://github.com/TsSaltan/ts-framework/wiki/Install).
+Установка плагина, вызывается в процессе установки системы. Можно указать параметры, которые необходимо будет заполнить во время установки приложения, подробнее см. [процесс установки](https://github.com/TsSaltan/ts-framework/wiki/Установка-приложения).
 ```php
 /**
  * @return array Массив с параметрами, которые необходимо указать в процессе установки
@@ -123,26 +109,26 @@ Hook::register('menu.render.dashboard-top', function(MenuItem $menu){
 ## User
 
 #### `user.login`
+Авторизация пользователя
 ```php 
 /**
- * @hook Авторизация пользователя
  * @param SingleUser $user Пользователь, который авторизовывается
  */
 ```
 
 #### `user.register`
+Регистрация пользователя
 ```php 
 /**
- * @hook Регистрация пользователя
  * @param SingleUser $user Пользователь, который регистрируется
  */
 ```
 
 
 ## Template
-* `template.render`
+#### `template.render`
 ### Dashboard
-* template.dashboard.config (Template $tpl)
+#### `template.dashboard.config (Template $tpl)`
 ### Dashboard/User
-* template.dashboard.user.edit (Template $tpl, array &$configTabs = ['tabName' => 'tabContent'], int &$activeTab)
-* template.dashboard.user.profile (Template $tpl, SingleUser $user)
+#### `template.dashboard.user.edit (Template $tpl, array &$configTabs = ['tabName' => 'tabContent'], int &$activeTab)`
+#### `template.dashboard.user.profile (Template $tpl, SingleUser $user)`
