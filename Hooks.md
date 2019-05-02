@@ -43,6 +43,83 @@ Hook::call('another.hook',['a', 100],
 ```
 
 # Список хуков
+
+## App
+Хуки, связанные с работой приложения
+#### `app.install`
+```php 
+/**
+ * Завершение установки приложения, происходит после установки всех плагинов
+ */
+```
+
+#### `app.start`
+```php 
+/**
+ * Запуск приложения, происходит после инициализации всех плагинов
+ */
+```
+
+#### `app.finish`
+```php 
+/**
+ * Завершение работы приложения
+ */
+```
+
+## Plugin
+Хуки, связанные с работой плагинов
+#### `plugin.load`
+```php 
+/**
+ * Загрузка плагина
+ */
+Hook::registerOnce('plugin.load', function(){
+    // Если текущее приложение расположено не в корневой директории, указываем директорию
+    App::setBasePath('subdirectory');
+
+    // Если плагин использует свои шаблоны - укажем в системе путь к ним
+    TemplateRoot::add('dashboard', __DIR__ . DS . 'template');
+
+    // Можно добавить свой фильтр данных
+    Input::addFilter('login', function($input){
+        $input->required();
+        $input->regexp('#[A-Za-z0-9-_\.]+#Ui');
+        return true;
+    });
+});
+```
+
+#### `plugin.install`
+Установка плагина, вызывается в процессе установки системы. Можно указать параметры, которые необходимо будет заполнить во время установки приложения, подробнее см. [процесс установки](https://github.com/TsSaltan/ts-framework/wiki/Install).
+```php
+/**
+ * @return array Массив с параметрами, которые необходимо указать в процессе установки
+ */
+Hook::registerOnce('plugin.install', function(){
+    // Можно указать плагины, от которых зависит текущий плагин
+    Plugins::required('cache', 'crypto', 'database');
+
+    // Также можно указать плагины, с которыми возможен конфликт работы
+    Plugins::conflict('smsc');
+    
+    // Указываем поля, которые необходимо заполнить во время установки
+    return [
+        // Подробнее см. страницу с описанием процесса установки
+    ];
+});
+```
+
+## Menu
+#### `menu.render.dashboard-top`
+```php
+Hook::register('menu.render.dashboard-top', function(MenuItem $menu){
+	$menu->add(new MenuItem('Мой профиль', ['url' => Http::makeURI('/dashboard/user/me'), 'fa' => 'user', 'access' => UserAccess::getAccess('user.self')]), 0);
+	$menu->add(new MenuItem('Настройки профиля', ['url' => Http::makeURI('/dashboard/user/me/edit'), 'fa' => 'gear', 'access' => UserAccess::getAccess('user.self')]), 1);
+});
+```
+#### `menu.render.dashboard-admin-sidebar`
+
 ## User
 
 #### `user.login`
@@ -63,6 +140,7 @@ Hook::call('another.hook',['a', 100],
 
 
 ## Template
+* `template.render`
 ### Dashboard
 * template.dashboard.config (Template $tpl)
 ### Dashboard/User
