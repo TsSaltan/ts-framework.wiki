@@ -42,8 +42,30 @@ $param->setPlaceholder(123);
 
 ```
 
-            
-					
-					->setDefaultValue(1)
-					->setValues(array_flip(UserAccess::getArray())),
+### Пример
+```php
+<?php
 
+namespace tsframe;
+
+use tsframe\module\user\UserAccess;
+
+Hook::registerOnce('plugin.install', function(){
+
+	$userName = PluginInstaller::withKey('user.name')
+		->setType('text')
+		->setDescription("Имя пользователя")
+		->setRequired(true);
+
+	$userAccess = PluginInstaller::withKey('access.user.edit')
+		->setType('select')
+		->setDescription("Права доступа: редактирование пользователей")
+		->setDefaultValue(2)
+		->setValues(array_flip(UserAccess::getArray()));
+
+	return [$userName, $userAccess];
+});
+```
+
+В результате мы увидим
+![Screenshot](https://pp.userapi.com/c851036/v851036996/10dcfe/kgASchN4hb0.jpg)
