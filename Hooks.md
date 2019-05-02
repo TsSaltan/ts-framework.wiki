@@ -5,4 +5,5 @@
 * user.register (SingleUser $user)
 
 # Template
-## Template/User
+## Dashboard
+### User
