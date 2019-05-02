@@ -25,8 +25,10 @@ $param->setType('select');
 
 /**
  * Если тип поля - select, необходимо указать список возможных значений
+ * Необходимо передать либо массив со значениями [va1, va2, val3, ...]
+ * Либо массив вида [va1 => descript1, va2 => descript2, val3 => descript3, ...]
  */
-$param->setValues
+$param->setValues(['value1' => 'Description1', 'val2' => 'Desc2']);
 
 // Описание поля, которое увидит пользователь во время установки
 $param->setDescription("Это описание поля");
