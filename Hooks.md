@@ -5,4 +5,4 @@
 * user.register (SingleUser $user)
 
 # Template
-## User
+## Template/User
